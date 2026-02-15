@@ -1,0 +1,18 @@
+/* ============================================
+   ☀️ SOLAR ESTIMATOR AI — Master Stylesheet
+   ============================================
+   
+   Architecture:
+   1. variables.css  → Design tokens (colors, fonts, spacing)
+   2. base.css       → Reset, typography, body
+   3. components.css → Cards, buttons, forms, alerts
+   4. layout.css     → Grid, containers, responsive
+   5. animations.css → Keyframes, effects, particles
+   
+   ============================================ */
+
+@import url('variables.css');
+@import url('base.css');
+@import url('components.css');
+@import url('layout.css');
+@import url('animations.css');

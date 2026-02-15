@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Estimator AI — ระบบประเมินการติดตั้งโซล่าเซลล์อัจฉริยะ</title>
+    <meta name="description"
+        content="ระบบ AI ประเมินความคุ้มค่าการติดตั้งโซล่าเซลล์สำหรับบ้านพักอาศัย คำนวณขนาดระบบ ค่าประหยัด และระยะคืนทุนอัตโนมัติ">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="animations.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Decorative Floating Particles -->
+    <div class="particle particle-1"></div>
+    <div class="particle particle-2"></div>
+    <div class="particle particle-3"></div>
+
+    <div class="main-container">
+
+        <!-- ── Hero Header ── -->
+        <header class="fade-in">
+            <div class="sun-rays"></div>
+            <span class="hero-icon">☀️</span>
+            <h1>Solar Estimator AI</h1>
+            <p class="subtitle">ระบบประเมินความคุ้มค่าโซล่าเซลล์อัจฉริยะ<br>คำนวณแม่นยำ ครบจบในที่เดียว</p>
+            <div class="header-badge">⚡ Powered by Smart Calculation Engine</div>
+        </header>
+
+        <!-- ── Input Section ── -->
+        <section class="input-section">
+
+            <!-- Card 1: ข้อมูลการใช้ไฟ -->
+            <div class="card fade-in" style="animation-delay: 0.1s;">
+                <h3>⚡ ข้อมูลการใช้ไฟฟ้า</h3>
+                <div class="form-group">
+                    <label>ค่าไฟเฉลี่ยต่อเดือน (บาท)</label>
+                    <input type="number" id="bill" placeholder="เช่น 4,500 บาท" min="0">
+                </div>
+                <div class="form-group">
+                    <label>รูปแบบการใช้ชีวิต (Lifestyle)</label>
+                    <select id="lifestyle">
+                        <option value="0.6">🏠 อยู่บ้าน / WFH — ใช้ไฟกลางวัน 60%</option>
+                        <option value="0.3">💼 ไปทำงานนอกบ้าน — ใช้ไฟกลางวัน 30%</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Card 2: ข้อมูลพื้นที่ -->
+            <div class="card fade-in" style="animation-delay: 0.2s;">
+                <h3>🏗️ ข้อมูลพื้นที่ติดตั้ง</h3>
+                <div class="form-group">
+                    <label>📍 จังหวัด / ภูมิภาค (เพื่อคำนวณชั่วโมงแดด)</label>
+                    <select id="province">
+                        <option value="4.5">ภาคกลาง / กรุงเทพฯ — เฉลี่ย 4.5 ชม./วัน</option>
+                        <option value="4.8">ภาคเหนือ (เชียงใหม่ / เชียงราย) — 4.8 ชม./วัน</option>
+                        <option value="5.0">ภาคตะวันออก (ชลบุรี / ระยอง) — 5.0 ชม./วัน</option>
+                        <option value="5.2">ภาคอีสาน (นครราชสีมา / ขอนแก่น) — 5.2 ชม./วัน</option>
+                        <option value="4.6">ภาคใต้ (ภูเก็ต / สุราษฎร์ฯ) — 4.6 ชม./วัน</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🧭 ทิศหน้าของหลังคา</label>
+                    <select id="roof">
+                        <option value="1.0">☀️ ทิศใต้ — รับแดดดีเยี่ยม (100%)</option>
+                        <option value="0.85">🌤️ ทิศตะวันออก / ตะวันตก (85%)</option>
+                        <option value="0.7">☁️ ทิศเหนือ — รับแดดน้อย (70%)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>💰 งบประมาณในใจ (บาท)</label>
+                    <input type="number" id="budget" placeholder="เช่น 200,000 บาท" min="0">
+                </div>
+            </div>
+
+            <!-- CTA Button -->
+            <button onclick="calculateSolar()" class="btn-calculate fade-in" style="animation-delay: 0.3s;">
+                🚀 ประมวลผล AI — คำนวณความคุ้มค่า
+            </button>
+
+        </section>
+
+        <!-- ── Result Dashboard ── -->
+        <section id="resultDashboard" class="result-section" style="display: none;">
+
+            <div class="result-grid">
+                <!-- Highlight: ขนาดที่แนะนำ -->
+                <div class="card highlight-card">
+                    <h4>💡 AI แนะนำขนาดระบบ</h4>
+                    <h2 id="showPackageName">Processing...</h2>
+                    <p id="showHardware">...</p>
+                    <div class="badge">✅ เหมาะกับไลฟ์สไตล์คุณ</div>
+                </div>
+
+                <!-- Financial: ความคุ้มค่า -->
+                <div class="card financial-card">
+                    <h4>📊 ความคุ้มค่าทางการเงิน</h4>
+                    <div class="row">
+                        <span>ประหยัดต่อเดือน</span>
+                        <strong id="showSaving" class="text-green">...</strong>
+                    </div>
+                    <div class="row">
+                        <span>ระยะคืนทุน (ROI)</span>
+                        <strong id="showROI">...</strong>
+                    </div>
+                    <div class="row total-price">
+                        <span>ราคาประเมินระบบ</span>
+                        <strong id="showPrice">...</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart: ROI 20 ปี -->
+            <div class="card chart-card" style="margin-top: 20px;">
+                <h4>📈 แนวโน้มความคุ้มค่าใน 20 ปี</h4>
+                <div style="position: relative; height: 300px; width: 100%;">
+                    <canvas id="roiChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div id="budgetAlert" class="alert-box error" style="display: none;">
+                ⚠️ <strong>งบประมาณไม่เพียงพอ:</strong> ขาดอีก <span id="moneyShort"></span> บาท —
+                แนะนำขอสินเชื่อหรือลดขนาดระบบ
+            </div>
+
+            <div id="techAlert" class="alert-box warning" style="display: none;">
+                ⚡ <strong>คำเตือนทางเทคนิค:</strong> ระบบนี้ต้องใช้ไฟฟ้า 3 เฟส โปรดตรวจสอบมิเตอร์ของท่าน
+            </div>
+
+        </section>
+
+        <!-- ── Footer ── -->
+        <footer class="site-footer fade-in" style="animation-delay: 0.4s;">
+            <div class="footer-brand">☀️ Solar Estimator AI</div>
+            <p>ระบบประเมินความคุ้มค่าโซล่าเซลล์อัจฉริยะ</p>
+            <p>ข้อมูลการคำนวณเป็นการประเมินเบื้องต้น ควรปรึกษาผู้เชี่ยวชาญก่อนตัดสินใจ</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

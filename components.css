@@ -1,0 +1,378 @@
+/* ============================================
+   🧩 COMPONENTS — Cards, Buttons, Forms, Badges
+   ============================================ */
+
+/* ── Glassmorphism Card ── */
+.card {
+    background: var(--color-surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-glass);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-solar);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    font-size: var(--text-lg);
+    color: var(--color-text);
+}
+
+.card h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+}
+
+/* ── Highlight Card (Result) ── */
+.highlight-card {
+    background: linear-gradient(135deg, var(--color-secondary-50), rgba(16, 185, 129, 0.08));
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    text-align: center;
+    padding: var(--space-10) var(--space-8);
+}
+
+.highlight-card::before {
+    background: var(--gradient-emerald);
+    opacity: 1;
+}
+
+.highlight-card h2 {
+    color: var(--color-secondary-dark);
+    font-size: var(--text-3xl);
+    margin: var(--space-3) 0;
+    font-weight: var(--weight-extrabold);
+}
+
+.highlight-card p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+}
+
+/* ── Financial Card ── */
+.financial-card {
+    padding: var(--space-8);
+}
+
+.financial-card .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) 0;
+    font-size: var(--text-base);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.financial-card .row:last-of-type {
+    border-bottom: none;
+}
+
+.financial-card .row span {
+    color: var(--color-text-secondary);
+}
+
+.financial-card .row strong {
+    font-weight: var(--weight-bold);
+    font-size: var(--text-lg);
+}
+
+.total-price {
+    margin-top: var(--space-4) !important;
+    padding-top: var(--space-4) !important;
+    border-top: 2px dashed var(--color-primary-200) !important;
+    border-bottom: none !important;
+    font-size: var(--text-xl) !important;
+}
+
+.total-price strong {
+    color: var(--color-primary-dark);
+    font-size: var(--text-2xl) !important;
+}
+
+/* ── Chart Card ── */
+.chart-card {
+    padding: var(--space-8);
+}
+
+.chart-card h4 {
+    margin-bottom: var(--space-6);
+}
+
+/* ── Badge ── */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    background: linear-gradient(135deg, var(--color-secondary-100), rgba(16, 185, 129, 0.15));
+    color: var(--color-secondary-dark);
+    padding: var(--space-1) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    margin-top: var(--space-3);
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* ── Form Elements ── */
+.form-group {
+    margin-bottom: var(--space-5);
+}
+
+label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-weight: var(--weight-medium);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    letter-spacing: 0.01em;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: 1.5px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-lg);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-text);
+    background: var(--color-surface-solid);
+    transition: all var(--transition-base);
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+input[type="number"]:focus,
+select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+input[type="number"]:hover,
+select:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+input[type="number"]::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Select with custom arrow */
+select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2378716c' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-4) center;
+    padding-right: var(--space-10);
+    cursor: pointer;
+}
+
+/* ── Primary Button ── */
+.btn-calculate {
+    width: 100%;
+    padding: var(--space-4) var(--space-8);
+    background: var(--gradient-solar);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+    box-shadow: var(--shadow-md), var(--shadow-glow-primary);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.02em;
+}
+
+.btn-calculate::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-calculate:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(245, 158, 11, 0.35);
+}
+
+.btn-calculate:hover::before {
+    left: 100%;
+}
+
+.btn-calculate:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ── Alert Boxes ── */
+.alert-box {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    backdrop-filter: blur(8px);
+    border: 1px solid transparent;
+}
+
+.alert-box.error {
+    background: var(--color-error-bg);
+    color: #991b1b;
+    border-color: rgba(239, 68, 68, 0.15);
+    border-left: 4px solid var(--color-error);
+}
+
+.alert-box.warning {
+    background: var(--color-warning-bg);
+    color: #9a3412;
+    border-color: rgba(249, 115, 22, 0.15);
+    border-left: 4px solid var(--color-warning);
+}
+
+.alert-box.success {
+    background: var(--color-success-bg);
+    color: #065f46;
+    border-color: rgba(16, 185, 129, 0.15);
+    border-left: 4px solid var(--color-success);
+}
+
+/* ── Result Card (solar_calc.html) ── */
+.result-card {
+    background: linear-gradient(135deg, var(--color-secondary-50), rgba(16, 185, 129, 0.05));
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--color-secondary);
+    margin-bottom: var(--space-5);
+    transition: transform var(--transition-base);
+}
+
+.result-card:hover {
+    transform: translateX(4px);
+}
+
+.result-card .highlight {
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-extrabold);
+    color: var(--color-secondary);
+    font-family: var(--font-heading);
+}
+
+.result-card .details {
+    margin-top: var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+}
+
+/* ── Alert Card (solar_calc.html) ── */
+.alert-card {
+    background: var(--color-error-bg);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--color-error);
+    color: #991b1b;
+    margin-top: var(--space-4);
+    display: none;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+}
+
+/* ── Container (solar_calc.html) ── */
+.container {
+    background: var(--color-surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: var(--space-10);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-glass);
+    border: 1px solid var(--color-border);
+    max-width: 800px;
+    margin: var(--space-8) auto;
+    position: relative;
+}
+
+.container h2 {
+    color: var(--color-text);
+    border-bottom: 2px solid var(--color-primary-100);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-6);
+    font-family: var(--font-heading);
+}
+
+.container button {
+    width: 100%;
+    padding: var(--space-4);
+    background: var(--gradient-solar);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+    box-shadow: var(--shadow-md), var(--shadow-glow-primary);
+    transition: all var(--transition-base);
+    letter-spacing: 0.02em;
+}
+
+.container button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(245, 158, 11, 0.35);
+}
+
+.container button:active {
+    transform: scale(0.98);
+}
+
+/* ── Result Area (solar_calc.html) ── */
+#resultArea {
+    margin-top: var(--space-8);
+    border-top: 2px dashed var(--color-primary-200);
+    padding-top: var(--space-6);
+}
+
+#resultArea h3 {
+    margin-bottom: var(--space-5);
+    font-family: var(--font-heading);
+}

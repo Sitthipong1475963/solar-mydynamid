@@ -1,0 +1,239 @@
+/* ============================================
+   ✨ ANIMATIONS — Keyframes & Effects
+   ============================================ */
+
+/* ── Floating Sun Icon ── */
+@keyframes floatSun {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(5deg);
+    }
+}
+
+/* ── Fade In Up ── */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Fade In Scale ── */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ── Slide In Left ── */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ── Pulse Glow ── */
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(245, 158, 11, 0.3);
+    }
+}
+
+/* ── Shimmer (for loading/decorative) ── */
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* ── Energy Flow ── */
+@keyframes energyFlow {
+    0% {
+        stroke-dashoffset: 1000;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ── Gradient Rotate (for decorative orbs) ── */
+@keyframes gradientRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Count Up Number ── */
+@keyframes countPop {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   🎬 Animation Classes
+   ============================================ */
+
+.fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+.scale-in {
+    animation: fadeInScale 0.5s ease forwards;
+    opacity: 0;
+}
+
+.slide-left {
+    animation: slideInLeft 0.5s ease forwards;
+    opacity: 0;
+}
+
+.pulse {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* ── Hover Lift ── */
+.hover-lift {
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ── Decorative Sun Rays (Hero Background) ── */
+.sun-rays {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pulseGlow 3s ease-in-out infinite;
+    z-index: -1;
+}
+
+/* ── Decorative Floating Particles ── */
+.particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+.particle-1 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--color-primary-200), transparent);
+    top: 10%;
+    right: -100px;
+    animation: floatSun 8s ease-in-out infinite;
+}
+
+.particle-2 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--color-secondary-100), transparent);
+    bottom: 20%;
+    left: -60px;
+    animation: floatSun 6s ease-in-out infinite reverse;
+}
+
+.particle-3 {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, var(--color-primary-100), transparent);
+    top: 60%;
+    right: 5%;
+    animation: floatSun 10s ease-in-out infinite;
+}
+
+/* ── Result Section Animation (when shown) ── */
+.result-section.show {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.result-section.show .highlight-card {
+    animation: fadeInScale 0.5s 0.1s ease forwards;
+    opacity: 0;
+}
+
+.result-section.show .financial-card {
+    animation: fadeInScale 0.5s 0.2s ease forwards;
+    opacity: 0;
+}
+
+.result-section.show .chart-card {
+    animation: fadeInUp 0.6s 0.3s ease forwards;
+    opacity: 0;
+}
+
+.result-section.show .alert-box {
+    animation: slideInLeft 0.4s 0.4s ease forwards;
+    opacity: 0;
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
